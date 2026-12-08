@@ -63,6 +63,19 @@ class DeploymentTests(unittest.TestCase):
         with self.assertRaises(d.DeploymentError):
             d.check_namespace([own, other], "rss", state, "net")
 
+    def test_state_cannot_be_shared_across_projects_or_networks(self):
+        state = self.root / "state"
+        foreign = {
+            "Id": "b" * 64, "Name": "/other",
+            "Config": {"Labels": {"com.docker.compose.project": "other",
+                                  d.OWNERSHIP_LABEL: str(state)}},
+            "State": {"Running": False},
+            "NetworkSettings": {"Networks": {"other-net": {"Aliases": ["other"]}}},
+        }
+        with self.assertRaisesRegex(d.DeploymentError, "State directory belongs"):
+            d.check_namespace([foreign], "rss", state, "net")
+        self.assertEqual(d.check_namespace([foreign], "rss", self.root / "different", "net"), [])
+
     def test_inspection(self):
         ident = "a" * 64
         with patch.object(d, "command") as mock:

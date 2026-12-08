@@ -149,7 +149,12 @@ def check_namespace(rows: list[dict], name: str, state: Path, network: str) -> l
     owned = owned_project(rows, name, state)
     ids = {row["Id"] for row in owned}
     for row in rows:
-        if row["Id"] not in ids and name in shared_aliases(row, network):
+        if row["Id"] in ids:
+            continue
+        labels = (row.get("Config") or {}).get("Labels") or {}
+        if labels.get(OWNERSHIP_LABEL) == str(state):
+            raise DeploymentError("State directory belongs to another add-on project")
+        if name in shared_aliases(row, network):
             raise DeploymentError("Add-on hostname collides with existing Docker endpoint")
     return owned
 
