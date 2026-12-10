@@ -15,7 +15,7 @@ counter = Path(os.environ["STATE_DIR"]) / "counter"
 def increment() -> str:
     n = int(counter.read_text()) + 1 if counter.exists() else 1
     counter.write_text(str(n))
-    return "v1:" + str(n)
+    return "v2:" + str(n)
 
 if __name__ == "__main__":
     mcp.run(transport=os.environ["FIXTURE_TRANSPORT"])
