@@ -15,7 +15,10 @@
 - Record actual behavior, limitations and verified results; remove obsolete text.
 
 ## Testing
-- Run unit tests and builds for code changes.
+- Run relevant unit tests and builds for code changes.
+- Exercise business logic and security through real HTTP/MCP APIs; do not require a browser for backend integration.
+- Keep frontend tests/build separate; trigger them on UI or UI-facing API changes, and allow explicit acceptance runs.
+- Test frontend as an API client; do not duplicate backend business-logic coverage.
 - Give each major feature its own automated integration suite.
 - Run the relevant feature suite during implementation; do not run the entire regression suite for every change.
 - Run full acceptance/regression before final review and merge, including applicable new feature suites.
