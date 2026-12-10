@@ -12,10 +12,10 @@ mcp = FastMCP("fixture", host="0.0.0.0", port=int(os.environ["MCP_PORT"]),
 counter = Path(os.environ["STATE_DIR"]) / "counter"
 
 @mcp.tool()
-def increment() -> str:
-    n = int(counter.read_text()) + 1 if counter.exists() else 1
+def increment(amount: int) -> str:
+    n = (int(counter.read_text()) if counter.exists() else 0) + amount
     counter.write_text(str(n))
-    return "v2:" + str(n)
+    return "v3:" + str(n)
 
 if __name__ == "__main__":
     mcp.run(transport=os.environ["FIXTURE_TRANSPORT"])
