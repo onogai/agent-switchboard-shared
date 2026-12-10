@@ -1,5 +1,7 @@
-# Switchboard Shared
+# MCP Host Git fixture
 
-Small reusable Python functions shared by Switchboard and its add-ons. No dependency on a running Core and no application framework.
-
-The first module, `switchboard_shared.deployment`, covers repeated host-side deployment operations. Each add-on remains responsible for its own state, Compose topology, credentials and migrations.
+- Test-only, credential-free MCP server with a persistent counter.
+- Install with the `python-requirements` recipe; launch `python ${APP_DIR}/mcp_fixture.py`.
+- Set `FIXTURE_TRANSPORT` to `stdio` or `streamable-http`.
+- Pin commits; v1/v2 have identical tool contracts and different return prefixes.
+- Never merge this fixture branch into Shared main.
